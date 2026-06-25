@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高考志愿填报助手 · 浙江2026</title>
+<!-- 全部使用系统字体，不依赖外部CDN，方便分享 -->
+<style>
+/* ===== CSS Variables / Token System ===== */
+:root {
+  --ink: #0B1120;
+  --ink-soft: #1E293B;
+  --paper: #FAF7F2;
+  --paper-white: #FFFCF7;
+  --vermillion: #DC5B3E;
+  --vermillion-soft: #FEF0ED;
+  --jade: #2D8B7A;
+  --jade-soft: #EDF7F4;
+  --amber: #E8A317;
+  --amber-soft: #FFFCF0;
+  --stone: #6B7280;
+  --stone-light: #9CA3AF;
+  --border: #E5E0D8;
+  --card-shadow: 0 1px 3px rgba(11, 17, 32, 0.06), 0 1px 2px rgba(11, 17, 32, 0.04);
+  --card-shadow-hover: 0 10px 25px rgba(11, 17, 32, 0.08), 0 4px 10px rgba(11, 17, 32, 0.04);
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --font-display: 'STKaiti', 'KaiTi', '楷体', '华文楷体', 'STSong', '宋体', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', '微软雅黑', 'Hiragino Sans GB', sans-serif;
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Nav ===== */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250, 247, 242, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.nav-score-tag {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--ink);
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.nav-score-tag span { color: var(--amber); font-size: 1.1rem; }
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--stone);
+  font-size: 0.875rem; font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* ===== Hero ===== */
+.hero {
+  max-width: 1200px; margin: 0 auto;
+  padding: 60px 24px 48px;
+}
+.hero-eyebrow {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--vermillion); font-weight: 600; margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--vermillion);
+  position: relative;
+}
+.hero h1 em::after {
+  content: '';
+  position: absolute; bottom: 4px; left: 0; right: 0;
+  height: 3px; background: var(--vermillion); opacity: 0.2;
+  border-radius: 2px;
+}
+
+/* ===== Score Compass (Signature Element) ===== */
+.compass-wrap {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  margin: 40px 0 0;
+  box-shadow: var(--card-shadow);
+}
+.compass-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem; margin-bottom: 28px;
+  color: var(--ink-soft);
+}
+.compass {
+  position: relative;
+  height: 120px;
+  margin-bottom: 16px;
+}
+.compass-bar {
+  position: absolute; top: 50%; left: 0; right: 0;
+  height: 8px; transform: translateY(-50%);
+  border-radius: 4px;
+  background: linear-gradient(to right,
+    #94A3B8 0%, #94A3B8 20%,
+    #CBD5E1 20%, #CBD5E1 40%,
+    #E2E8F0 40%, #E2E8F0 55%,
+    #FDE68A 55%, #FDE68A 70%,
+    #FCA5A5 70%, #FCA5A5 85%,
+    #86EFAC 85%, #86EFAC 100%
+  );
+}
+.compass-marker {
+  position: absolute; top: 50%; transform: translate(-50%, -50%);
+  width: 32px; height: 32px;
+  background: var(--vermillion);
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 3px var(--vermillion), 0 4px 12px rgba(220, 91, 62, 0.4);
+  z-index: 2;
+  animation: pulse-marker 2.5s ease-in-out infinite;
+}
+@keyframes pulse-marker {
+  0%, 100% { box-shadow: 0 0 0 3px var(--vermillion), 0 4px 12px rgba(220, 91, 62, 0.4); }
+  50% { box-shadow: 0 0 0 6px var(--vermillion), 0 4px 20px rgba(220, 91, 62, 0.2); }
+}
+.compass-label {
+  position: absolute; top: -8px; transform: translateX(-50%);
+  font-size: 0.7rem; font-weight: 600; color: var(--stone);
+  white-space: nowrap;
+}
+.compass-label-score {
+  position: absolute; top: -36px; transform: translateX(-50%);
+  font-size: 1.25rem; font-weight: 700; color: var(--vermillion);
+  font-family: var(--font-display);
+  white-space: nowrap;
+}
+.compass-ticks { display: flex; justify-content: space-between; padding: 0 2px; }
+.compass-tick {
+  font-size: 0.7rem; color: var(--stone-light); font-weight: 500;
+  position: relative;
+}
+
+/* ===== Score Detail Cards ===== */
+.score-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px; margin-top: 32px;
+}
+.score-card {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.score-card-value {
+  font-size: 1.75rem; font-weight: 700; color: var(--ink);
+  font-family: var(--font-display);
+}
+.score-card-label {
+  font-size: 0.8rem; color: var(--stone); margin-top: 4px;
+}
+.score-card-delta {
+  font-size: 0.75rem; margin-top: 6px; font-weight: 500;
+}
+.delta-up { color: var(--jade); }
+.delta-down { color: var(--vermillion); }
+.delta-neutral { color: var(--stone); }
+
+/* ===== Section Common ===== */
+.section {
+  max-width: 1200px; margin: 0 auto;
+  padding: 56px 24px;
+}
+.section-header {
+  display: flex; align-items: baseline; gap: 16px;
+  margin-bottom: 36px;
+}
+.section-num {
+  font-family: var(--font-display);
+  font-size: 3rem; color: var(--vermillion); opacity: 0.25;
+  line-height: 1;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem; color: var(--ink);
+}
+.section-sub {
+  color: var(--stone); font-size: 0.9rem; margin-top: 4px;
+}
+
+/* ===== Filter Bar ===== */
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px;
+}
+.filter-btn {
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  background: var(--paper-white);
+  color: var(--stone);
+  font-size: 0.85rem; font-weight: 500; cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+.filter-btn:hover { border-color: var(--stone-light); color: var(--ink); }
+.filter-btn.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.filter-btn.tier-charge { border-color: #FCA5A5; color: #DC5B3E; }
+.filter-btn.tier-charge.active { background: #DC5B3E; color: #fff; border-color: #DC5B3E; }
+.filter-btn.tier-match { border-color: #FDE68A; color: #B45309; }
+.filter-btn.tier-match.active { background: #E8A317; color: #fff; border-color: #E8A317; }
+.filter-btn.tier-safe { border-color: #86EFAC; color: #166534; }
+.filter-btn.tier-safe.active { background: #2D8B7A; color: #fff; border-color: #2D8B7A; }
+
+/* ===== Card Grid ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+/* ===== School Card ===== */
+.card {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all 0.25s;
+  box-shadow: var(--card-shadow);
+  display: flex; flex-direction: column;
+}
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+.card-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.card-tier {
+  display: inline-block;
+  font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 100px;
+  margin-bottom: 10px;
+  letter-spacing: 0.06em;
+}
+.card-tier.charge { background: #FEF0ED; color: #DC5B3E; }
+.card-tier.match { background: #FFFCF0; color: #B45309; }
+.card-tier.safe { background: #EDF7F4; color: #166534; }
+.card-school {
+  font-family: var(--font-display);
+  font-size: 1.2rem; color: var(--ink);
+  margin-bottom: 4px;
+}
+.card-major {
+  font-size: 0.95rem; color: var(--ink-soft); font-weight: 600;
+}
+.card-body { padding: 16px 24px; flex: 1; }
+.card-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 16px;
+}
+.card-stat {}
+.card-stat-label { font-size: 0.72rem; color: var(--stone-light); text-transform: uppercase; letter-spacing: 0.05em; }
+.card-stat-value { font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.card-stat-value.big { font-size: 1.4rem; color: var(--vermillion); font-family: var(--font-display); }
+
+.card-advantages {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 14px;
+}
+.adv-tag {
+  font-size: 0.72rem; padding: 4px 10px; border-radius: 100px;
+  font-weight: 500;
+}
+.adv-tag.gov { background: #FEF3C7; color: #92400E; }
+.adv-tag.exam { background: #EDF7F4; color: #166534; }
+.adv-tag.grad { background: #EFF6FF; color: #1E40AF; }
+.adv-tag.job { background: #FEF0ED; color: #B91C1C; }
+
+.card-footer {
+  padding: 14px 24px;
+  background: var(--paper);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.card-tuition {
+  font-size: 0.85rem; font-weight: 600; color: var(--ink-soft);
+}
+.card-tuition span { color: var(--stone); font-weight: 400; font-size: 0.78rem; }
+.card-expand {
+  background: none; border: none;
+  color: var(--vermillion); font-weight: 600;
+  font-size: 0.82rem; cursor: pointer;
+  font-family: var(--font-body);
+  padding: 4px 8px; border-radius: var(--radius-sm);
+  transition: background 0.15s;
+}
+.card-expand:hover { background: var(--vermillion-soft); }
+
+.card-detail {
+  display: none;
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem; color: var(--ink-soft);
+  line-height: 1.7;
+}
+.card-detail.open { display: block; }
+.card-detail p { margin-bottom: 8px; }
+.card-detail strong { color: var(--ink); }
+
+/* ===== Major Deep Dive ===== */
+.major-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+.major-card {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+}
+.major-icon { font-size: 2rem; margin-bottom: 12px; }
+.major-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem; color: var(--ink);
+  margin-bottom: 8px;
+}
+.major-desc {
+  font-size: 0.85rem; color: var(--stone); margin-bottom: 16px;
+  line-height: 1.6;
+}
+.major-dimensions { display: flex; flex-direction: column; gap: 8px; }
+.dim-row { display: flex; align-items: center; gap: 10px; }
+.dim-label { font-size: 0.78rem; font-weight: 600; color: var(--ink); width: 42px; flex-shrink: 0; }
+.dim-bar-wrap { flex: 1; height: 6px; background: #E5E0D8; border-radius: 3px; overflow: hidden; }
+.dim-bar { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+.dim-bar.gov { background: #E8A317; }
+.dim-bar.exam { background: #2D8B7A; }
+.dim-bar.grad { background: #3B82F6; }
+.dim-bar.job { background: #DC5B3E; }
+.dim-score { font-size: 0.78rem; font-weight: 700; color: var(--stone); width: 24px; text-align: right; flex-shrink: 0; }
+
+/* ===== Timeline (Historical Scores) ===== */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 7px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--border);
+}
+.tl-item { position: relative; margin-bottom: 32px; }
+.tl-item::before {
+  content: '';
+  position: absolute; left: -29px; top: 6px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--vermillion);
+  border: 2px solid var(--paper-white);
+  box-shadow: 0 0 0 2px var(--vermillion);
+}
+.tl-year { font-size: 0.75rem; font-weight: 700; color: var(--vermillion); letter-spacing: 0.06em; }
+.tl-title { font-weight: 600; color: var(--ink); margin: 4px 0 2px; }
+.tl-detail { font-size: 0.82rem; color: var(--stone); }
+
+/* ===== Strategy Section ===== */
+.strategy-list {
+  display: grid; gap: 16px;
+}
+.strategy-item {
+  background: var(--paper-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex; gap: 20px;
+  box-shadow: var(--card-shadow);
+}
+.strategy-icon {
+  width: 44px; height: 44px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.strategy-icon.charge { background: #FEF0ED; }
+.strategy-icon.match { background: #FFFCF0; }
+.strategy-icon.safe { background: #EDF7F4; }
+.strategy-icon.tip { background: #EFF6FF; }
+.strategy-content h4 { font-size: 0.95rem; color: var(--ink); margin-bottom: 4px; }
+.strategy-content p { font-size: 0.84rem; color: var(--stone); line-height: 1.6; }
+
+/* ===== Footer ===== */
+.footer {
+  max-width: 1200px; margin: 0 auto;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.8rem; color: var(--stone-light);
+}
+.footer strong { color: var(--stone); }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero { padding: 40px 16px 32px; }
+  .section { padding: 40px 16px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .major-grid { grid-template-columns: 1fr; }
+  .score-cards { grid-template-columns: repeat(2, 1fr); }
+  .section-header { flex-direction: column; gap: 4px; }
+  .compass-wrap { padding: 24px 16px; }
+  .card-stats { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .score-cards { grid-template-columns: 1fr; }
+  .filter-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .filter-btn { flex-shrink: 0; }
+}
+
+/* ===== Animations ===== */
+.fade-in {
+  opacity: 0; transform: translateY(20px);
+  animation: fadeIn 0.6s ease forwards;
+}
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">志愿填报助手</div>
+    <ul class="nav-links">
+      <li><a href="#position">分数定位</a></li>
+      <li><a href="#recommend">院校推荐</a></li>
+      <li><a href="#majors">专业分析</a></li>
+      <li><a href="#strategy">填报策略</a></li>
+    </ul>
+    <div class="nav-score-tag">
+      你的分数 <span>518</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="position">
+  <div class="hero-eyebrow">2026 · 浙江省 · 普通类</div>
+  <h1>
+    518分，一段线上<em>+24分</em><br>
+    精准匹配属于你的大学
+  </h1>
+
+  <!-- Score Compass -->
+  <div class="compass-wrap">
+    <div class="compass-title">📐 分数定位罗盘</div>
+    <div class="compass" id="compass">
+      <div class="compass-bar"></div>
+      <div class="compass-marker" id="compassMarker" style="left: 52%;"></div>
+      <div class="compass-label-score" style="left: 52%;">你的 518</div>
+      <div class="compass-label" style="left: 0%;">266<br>二段线</div>
+      <div class="compass-label" style="left: 37%;">494<br>一段线</div>
+      <div class="compass-label" style="left: 57%;">594<br>特殊线</div>
+      <div class="compass-label" style="left: 100%;">750<br>满分</div>
+    </div>
+    <div class="compass-ticks" style="margin-top: 40px;">
+      <span class="compass-tick">专科区</span>
+      <span class="compass-tick">本科冲刺区</span>
+      <span class="compass-tick" style="color: var(--vermillion); font-weight: 700;">← 你在这里</span>
+      <span class="compass-tick">重点本科</span>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="score-cards">
+    <div class="score-card fade-in" style="animation-delay: 0.1s;">
+      <div class="score-card-value" style="color: var(--vermillion);">518</div>
+      <div class="score-card-label">你的高考成绩</div>
+    </div>
+    <div class="score-card fade-in" style="animation-delay: 0.2s;">
+      <div class="score-card-value">494</div>
+      <div class="score-card-label">2026 一段线</div>
+      <div class="score-card-delta delta-up">高出 +24分</div>
+    </div>
+    <div class="score-card fade-in" style="animation-delay: 0.3s;">
+      <div class="score-card-value">594</div>
+      <div class="score-card-label">特殊类型控制线</div>
+      <div class="score-card-delta delta-down">差距 -76分</div>
+    </div>
+    <div class="score-card fade-in" style="animation-delay: 0.35s;">
+      <div class="score-card-value" style="font-size: 1.2rem;">~14.8万</div>
+      <div class="score-card-label">全省预估位次</div>
+      <div class="score-card-delta delta-neutral">一段线上中段</div>
+    </div>
+    <div class="score-card fade-in" style="animation-delay: 0.4s;">
+      <div class="score-card-value">266</div>
+      <div class="score-card-label">2026 二段线</div>
+      <div class="score-card-delta delta-up">高出 +252分</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== RECOMMENDATIONS ===== -->
+<section class="section" id="recommend">
+  <div class="section-header">
+    <span class="section-num">壹</span>
+    <div>
+      <div class="section-title">院校 & 专业推荐</div>
+      <div class="section-sub">基于线差法 + 位次法，结合2024-2025录取数据推算 2026 预估线</div>
+    </div>
+  </div>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-tier="all">全部推荐</button>
+    <button class="filter-btn tier-charge" data-tier="charge">🔴 冲刺 (520-530)</button>
+    <button class="filter-btn tier-match" data-tier="match">🟡 稳妥 (505-519)</button>
+    <button class="filter-btn tier-safe" data-tier="safe">🟢 保底 (492-504)</button>
+    <button class="filter-btn" data-gov="true">适合考公</button>
+    <button class="filter-btn" data-exam="true">适合考编</button>
+  </div>
+
+  <div class="card-grid" id="cardGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- ===== MAJOR DEEP DIVE ===== -->
+<section class="section" id="majors">
+  <div class="section-header">
+    <span class="section-num">贰</span>
+    <div>
+      <div class="section-title">热门专业深度对比</div>
+      <div class="section-sub">从考公 · 考编 · 考研 · 就业 四个维度量化评估</div>
+    </div>
+  </div>
+
+  <div class="major-grid" id="majorGrid">
+    <!-- Major cards injected by JS -->
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">叁</span>
+    <div>
+      <div class="section-title">近三年分数线趋势</div>
+      <div class="section-sub">线差比绝对值更稳定——看相对位置，不看绝对分数</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item fade-in" style="animation-delay: 0.1s;">
+      <div class="tl-year">2026年</div>
+      <div class="tl-title">一段线 494 / 二段线 266 / 特殊线 594</div>
+      <div class="tl-detail">你的分数518分，线差 +24。6月25日公布分数线，6月29-30日首轮填报。</div>
+    </div>
+    <div class="tl-item fade-in" style="animation-delay: 0.2s;">
+      <div class="tl-year">2025年</div>
+      <div class="tl-title">一段线 490 / 二段线 268 / 特殊线 592</div>
+      <div class="tl-detail">嘉兴大学最低524（线差+34），宁波工程学院516（线差+26），湖州学院512（线差+22），金华职业技术大学511（线差+21）。</div>
+    </div>
+    <div class="tl-item fade-in" style="animation-delay: 0.3s;">
+      <div class="tl-year">2024年</div>
+      <div class="tl-title">一段线 492 / 二段线 269 / 特殊线 595</div>
+      <div class="tl-detail">浙江水利水电学院530（线差+38），嘉兴南湖学院523（线差+31），浙江工商大学杭州商学院525（线差+33），绍兴文理学院管理类517（线差+25）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STRATEGY ===== -->
+<section class="section" id="strategy">
+  <div class="section-header">
+    <span class="section-num">肆</span>
+    <div>
+      <div class="section-title">填报策略 & 建议</div>
+      <div class="section-sub">518分的黄金填报法则：冲-稳-保 三档布局</div>
+    </div>
+  </div>
+
+  <div class="strategy-list">
+    <div class="strategy-item fade-in">
+      <div class="strategy-icon charge">🎯</div>
+      <div class="strategy-content">
+        <h4>冲刺档 · 10-15个志愿（线差+10~+30）</h4>
+        <p>选择往年线差略高于你的院校专业。推荐：<strong>浙江工商大学杭州商学院</strong>（财经独立学院，会计/金融方向）、<strong>嘉兴大学</strong>部分专业、<strong>嘉兴南湖学院</strong>法学/汉语言。省内独立学院中财经类就业认可度不错，学费约1.8-2.5万/年。</p>
+      </div>
+    </div>
+    <div class="strategy-item fade-in">
+      <div class="strategy-icon match">✅</div>
+      <div class="strategy-content">
+        <h4>稳妥档 · 25-30个志愿（线差+0~+15）</h4>
+        <p>这是你最核心的录取区间。推荐：<strong>宁波工程学院</strong>（公办，会计/管理）、<strong>绍兴文理学院</strong>（公办，管理类/计算机类）、<strong>湖州学院</strong>（公办，师范方向）、<strong>杭州电子科技大学信息工程学院</strong>（独立学院，计算机/数字媒体）。公办本科学费约4800-6300元/年，性价比极高。</p>
+      </div>
+    </div>
+    <div class="strategy-item fade-in">
+      <div class="strategy-icon safe">🛡️</div>
+      <div class="strategy-content">
+        <h4>保底档 · 20-25个志愿（线差-10~+5）</h4>
+        <p>确保有学上。推荐：<strong>衢州学院</strong>、<strong>台州学院</strong>、<strong>丽水学院</strong>、<strong>浙江越秀外国语学院</strong>、<strong>温州商学院</strong>等。这些院校往年压一段线录取，518分有绝对优势，可在校内挑选最好的专业。温州商学院学费约3.5万/年（民办），但专业选择面广。</p>
+      </div>
+    </div>
+    <div class="strategy-item fade-in">
+      <div class="strategy-icon tip">💡</div>
+      <div class="strategy-content">
+        <h4>特别提醒</h4>
+        <p>① <strong>看位次不看分数</strong>：每年分数线波动，但位次更稳定。518分2026年预估位次约14-15万名，对照往年同位次的录取情况更准确。<br>
+        ② <strong>选科有红利</strong>：若选考了物理+化学，工科专业录取分通常更低，报考范围更大。<br>
+        ③ <strong>女生择业角度</strong>：法学、汉语言文学、会计学的考公岗位最多；学前教育、护理学考编极稳；数字媒体、计算机薪资天花板高。<br>
+        ④ <strong>二段仍可报本科</strong>：一段录取后有剩余计划，二段线上考生仍有机会填报本科专业，不必恐慌。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p><strong>数据来源：</strong>浙江省教育考试院、各高校招生网、中国教育在线 | 分数线为官方公布数据</p>
+  <p style="margin-top: 8px;">⚠️ 院校推荐基于历史数据推算，仅供参考。请务必对照2026年官方招生计划和一分一段表做出最终决策。</p>
+  <p style="margin-top: 8px;">志愿填报时间：2026年6月29日 8:30 — 6月30日 17:30</p>
+</footer>
+
+<script>
+// ===== DATA =====
+const schoolData = [
+  // === 冲刺档 ===
+  {
+    tier: 'charge', tierLabel: '冲刺',
+    school: '浙江工商大学杭州商学院',
+    major: '会计学',
+    score2024: 525, scoreEst: 526, tuition: '20,000-25,000',
+    tuitionNote: '独立学院',
+    type: '独立学院',
+    location: '杭州',
+    gov: 5, exam: 4, grad: 4, job: 4,
+    reason: '财经类独立学院中认可度领先，会计学是国家级一流专业。杭州地域优势明显，实习和就业机会丰富。考公对口税务局/财政局岗位数量全国第一。',
+    detail: '会计学是考公"万金油"专业，2025国考中财会类岗位招录人数占比超15%。毕业后可进四大会计师事务所、国企财务部、银行等。独立学院学费较高但教学质量有保障，师资共享浙江工商大学。考研方向：会计专硕(MPAcc)、审计专硕。',
+    pros: ['考公岗位极多', '杭州实习便利', '财经人脉资源好'],
+    cons: ['学费较高', '独立学院社会认可度略低于公办']
+  },
+  {
+    tier: 'charge', tierLabel: '冲刺',
+    school: '嘉兴大学',
+    major: '汉语言文学（师范）',
+    score2024: 524, scoreEst: 525, tuition: '4,800-5,500',
+    tuitionNote: '公办',
+    type: '公办本科',
+    location: '嘉兴',
+    gov: 5, exam: 5, grad: 5, job: 3,
+    reason: '公办本科性价比高，师范方向可考教师编。汉语言文学是考公"第一专业"，2025国考可报岗位超3000个。师范方向多一条教师编出路。',
+    detail: '公办本科学费低，经济压力小。师范方向可考中小学语文教师编制，工作稳定有寒暑假。若考研，汉语言文学不考数学，跨考上岸率高。就业除教师/公务员外，还可进入新媒体、出版、文案策划等领域。嘉兴大学近年发展迅速，升格为大学后声誉提升。',
+    pros: ['公办学费低', '考公考编双优势', '不考数学好考研'],
+    cons: ['纯文科薪资天花板有限', '非省会城市']
+  },
+  {
+    tier: 'charge', tierLabel: '冲刺',
+    school: '嘉兴南湖学院',
+    major: '法学',
+    score2024: 523, scoreEst: 524, tuition: '4,800-5,500',
+    tuitionNote: '公办',
+    type: '公办本科',
+    location: '嘉兴',
+    gov: 5, exam: 4, grad: 4, job: 4,
+    reason: '公办本科+法学专业，考公王牌组合。法学是国考/省考招录人数前三的专业，对口法院、检察院、司法局等核心部门。嘉兴市属公办，收费低。',
+    detail: '法学专业的考公优势极大，公检法系统每年大量招录法学毕业生。通过法考后可从事律师、企业法务等高薪职业。嘉兴南湖学院是嘉兴市属公办本科，法学专业有一定积淀。考研方向：民商法、经济法、知识产权法。需注意：法考通过率约15-20%，需要较强的自律和学习能力。',
+    pros: ['考公岗位多且好', '公办收费低', '法考后薪资提升大'],
+    cons: ['法考难度大', '未过法考就业面窄']
+  },
+
+  // === 稳妥档 ===
+  {
+    tier: 'match', tierLabel: '稳妥',
+    school: '宁波工程学院',
+    major: '会计学',
+    score2024: 516, scoreEst: 518, tuition: '4,800-5,500',
+    tuitionNote: '公办',
+    type: '公办本科',
+    location: '宁波',
+    gov: 5, exam: 4, grad: 4, job: 5,
+    reason: '宁波副省级城市，经济发达就业机会多。公办收费低，会计学实用性强，考公+企业就业双通。2024年录取516分正好在你分数附近，录取概率较大。',
+    detail: '宁波工程学院是公办本科，地处宁波（副省级城市+计划单列市），GDP全省第二。会计学毕业生在宁波本地企业、银行、会计师事务所就业前景好。考公方向：税务局、审计局、财政局。考研方向：会计专硕(MPAcc)，浙江财经大学、宁波大学等省内即可。',
+    pros: ['宁波就业机会多', '公办收费低', '会计就业面最广'],
+    cons: ['会计行业竞争激烈', '学校综合排名一般']
+  },
+  {
+    tier: 'match', tierLabel: '稳妥',
+    school: '绍兴文理学院',
+    major: '管理科学与工程类',
+    score2024: 517, scoreEst: 518, tuition: '4,800-5,500',
+    tuitionNote: '公办',
+    type: '公办本科',
+    location: '绍兴',
+    gov: 3, exam: 3, grad: 4, job: 4,
+    reason: '公办老牌本科，地处绍兴经济发达。管理科学与工程类是大类招生，入学后可分流到工程管理、大数据管理等方向。2024年录取517分精准匹配你的分数。',
+    detail: '绍兴文理学院正在冲刺更名为"绍兴大学"，未来学历含金量可能提升。管理科学与工程是交叉学科，兼具管理与技术，就业面宽。绍兴民营经济发达，企业用人需求大。可考研至管理科学与工程、工商管理等方向。',
+    pros: ['学校可能更名升值', '绍兴经济好', '大类招生选择灵活'],
+    cons: ['管理类考公岗位相对少', '不如财经/法学考公有优势']
+  },
+  {
+    tier: 'match', tierLabel: '稳妥',
+    school: '浙江工业大学之江学院',
+    major: '计算机科学与技术',
+    score2024: 512, scoreEst: 514, tuition: '20,000-26,000',
+    tuitionNote: '独立学院',
+    type: '独立学院',
+    location: '绍兴',
+    gov: 3, exam: 2, grad: 4, job: 5,
+    reason: '计算机专业薪资天花板高，一线城市应届15-25万。之江学院依托浙工大资源，工科底子好。你的分数稳录，可选择最好的专业方向。',
+    detail: '计算机科学与技术是薪资最高的本科专业之一，且考公也有优势——政府数字化转型需要大量计算机人才，税务局、公安局、大数据局等均有对口岗位。考研方向：计算机科学、软件工程、人工智能。女生在互联网行业的产品经理、UI设计、数据分析等岗位同样受欢迎。',
+    pros: ['薪资天花板最高', '考公也有计算机岗位', '浙工大资源共享'],
+    cons: ['学业压力较大', '独立学院学费高', '互联网行业有年龄焦虑']
+  },
+  {
+    tier: 'match', tierLabel: '稳妥',
+    school: '杭州电子科技大学信息工程学院',
+    major: '数字媒体技术',
+    score2024: 509, scoreEst: 511, tuition: '20,000-26,000',
+    tuitionNote: '独立学院',
+    type: '独立学院',
+    location: '杭州',
+    gov: 2, exam: 2, grad: 4, job: 5,
+    reason: '数字媒体技术=技术+艺术，短视频/游戏/元宇宙风口专业。杭州互联网产业发达，杭电品牌在IT行业认可度高。毕业可进字节、网易等大厂。',
+    detail: '数字媒体技术是技术与设计结合的交叉学科，学习内容涵盖编程+视觉设计+交互设计。杭州是中国互联网重镇，阿里巴巴、网易、字节跳动等大厂聚集，实习和就业机会多。女生在产品设计、UI/UX方向有独特优势。考研方向：数字媒体技术、交互设计、计算机图形学。',
+    pros: ['杭州互联网就业好', '技术与艺术结合有趣', '行业风口'],
+    cons: ['学费高', '考公岗位少', '需要持续学习新技术']
+  },
+
+  // === 保底档 ===
+  {
+    tier: 'safe', tierLabel: '保底',
+    school: '湖州学院',
+    major: '汉语言文学（师范）',
+    score2024: 512, scoreEst: 514, tuition: '4,800-5,500',
+    tuitionNote: '公办',
+    type: '公办本科',
+    location: '湖州',
+    gov: 5, exam: 5, grad: 5, job: 3,
+    reason: '公办师范底色的本科，汉语言文学考公+考编双保险。你的分数远超该校录取线，可确保录取且选到最好的师范方向。学费低，经济无压力。',
+    detail: '湖州学院前身是湖州师范学院求真学院，师范底蕴深厚。汉语言文学师范方向毕业后可考中小学语文教师编制（事业编，工作稳定有寒暑假），同时也可考公务员。考研不考数学，是跨考热门专业。学费仅4800-5500元/年，四年总花费约2万元，性价比极高。',
+    pros: ['公办超低学费', '师范考编极稳', '考研不考数学'],
+    cons: ['非核心城市', '纯文科薪资一般']
+  },
+  {
+    tier: 'safe', tierLabel: '保底',
+    school: '衢州学院',
+    major: '学前教育（师范）',
+    score2024: 492, scoreEst: 494, tuition: '4,800-5,500',
+    tuitionNote: '公办',
+    type: '公办本科',
+    location: '衢州',
+    gov: 3, exam: 5, grad: 4, job: 4,
+    reason: '学前教育是女生就业最稳的专业之一，公办园扩招中，教师编制需求大。你的分数高于录取线24分，可选择该校最好的师范专业。',
+    detail: '学前教育的最大优势是考编极其稳定——各地公办幼儿园持续扩招，带编岗位多。工作环境单纯，有寒暑假，适合追求工作生活平衡的女生。衢州学院虽是地方院校，但师范专业是其传统优势。考研方向：教育学、学前教育学、心理学。缺点是薪资天花板不高，职业发展空间有限。',
+    pros: ['考编极稳', '工作环境好', '寒暑假稳定'],
+    cons: ['薪资天花板低', '职业发展空间小', '衢州地理位置偏']
+  },
+  {
+    tier: 'safe', tierLabel: '保底',
+    school: '丽水学院',
+    major: '护理学',
+    score2024: 492, scoreEst: 494, tuition: '5,500-6,300',
+    tuitionNote: '公办',
+    type: '公办本科',
+    location: '丽水',
+    gov: 2, exam: 4, grad: 3, job: 5,
+    reason: '护理学本科就业率极高，几乎100%就业。老龄化社会需求持续攀升，公立医院带编招聘。你的分数有绝对优势可录取。',
+    detail: '护理学是就业最稳的专业之一，本科护理人才供不应求。公立医院带编招聘，工作稳定，五险一金齐全。也可考卫健委、疾控中心等事业单位。考研方向：护理学、公共卫生。需考虑：护理工作需要倒班，体力消耗较大；但相比专科学历，本科学历晋升护士长、护理部主任的通道更畅通。',
+    pros: ['就业率极高', '医院编制稳定', '老龄化社会需求大'],
+    cons: ['需倒班', '体力消耗大', '社会地位中等']
+  },
+  {
+    tier: 'safe', tierLabel: '保底',
+    school: '温州商学院',
+    major: '新闻传播学类',
+    score2024: 530, scoreEst: 531, tuition: '30,000-35,000',
+    tuitionNote: '民办',
+    type: '民办本科',
+    location: '温州',
+    gov: 3, exam: 2, grad: 3, job: 4,
+    reason: '温州商学院财经氛围浓厚，新闻传播可往新媒体/品牌营销方向发展。温州民营经济发达，毕业生创业和就业灵活度高。',
+    detail: '新闻传播学类包含广告学、传播学、网络与新媒体等方向。在自媒体时代，内容创作、品牌营销、短视频运营等岗位需求旺盛。温州人经商传统深厚，校友资源丰富。但民办本科学费较高（3-3.5万/年），需考虑家庭经济承受能力。考研可跨至新闻传播学、广告学等。',
+    pros: ['新媒体行业有趣', '温州商业氛围好', '就业灵活'],
+    cons: ['学费最高档', '民办认可度有限', '考公岗位少']
+  },
+];
+
+// ===== MAJOR DEEP DIVE DATA =====
+const majorData = [
+  {
+    icon: '⚖️', name: '法学',
+    desc: '考公第一王牌专业。2025国考法学可报岗位超4000个，对口法院、检察院、司法局、公安局等。通过法考后职业天花板极高。',
+    gov: 10, exam: 6, grad: 7, job: 7,
+    highlight: '考公岗位最多、质量最高的专业之一'
+  },
+  {
+    icon: '📝', name: '汉语言文学',
+    desc: '"万能通行证"专业。考公可报岗位超3000个，考编可做语文教师。考研不考数学，上岸率高。就业方向涵盖新媒体、出版、文秘。',
+    gov: 9, exam: 9, grad: 8, job: 5,
+    highlight: '考公+考编双料冠军，不考数学'
+  },
+  {
+    icon: '🧮', name: '会计学',
+    desc: '税务局招聘的第一大专业。2025国考财会类岗位占比超15%。企业端四大会计师事务所、国企财务部、银行等大量需求。实用性强，越老越吃香。',
+    gov: 9, exam: 6, grad: 7, job: 8,
+    highlight: '考公+企业就业双通，实用技能终身受用'
+  },
+  {
+    icon: '💻', name: '计算机类',
+    desc: '薪资天花板最高的本科专业之一。应届一线城市15-25万，3-5年经验30-50万。政府数字化转型带来大量考公岗位。考研方向多，深造回报高。',
+    gov: 6, exam: 4, grad: 8, job: 10,
+    highlight: '薪资最高，但学业压力大，更新迭代快'
+  },
+  {
+    icon: '🎨', name: '数字媒体技术',
+    desc: '技术与艺术交叉学科。短视频、游戏、元宇宙风口。杭州互联网产业发达，女生在UI/UX设计、产品方向有天然优势。',
+    gov: 3, exam: 3, grad: 7, job: 9,
+    highlight: '杭州就业优势突出，创意与技术结合'
+  },
+  {
+    icon: '🏫', name: '学前教育',
+    desc: '女生就业最稳的选择之一。公办园扩招，带编岗位多。工作环境单纯，有寒暑假。考研可转向教育学、心理学。',
+    gov: 4, exam: 9, grad: 6, job: 6,
+    highlight: '编制最稳，但薪资天花板有限'
+  },
+  {
+    icon: '🏥', name: '护理学',
+    desc: '就业率接近100%。老龄化社会需求持续攀升。公立医院带编招聘，也可考卫健委、疾控中心等事业单位。',
+    gov: 4, exam: 8, grad: 5, job: 9,
+    highlight: '就业率最高，但需接受倒班工作制'
+  },
+  {
+    icon: '📊', name: '管理科学与工程',
+    desc: '管理与技术交叉学科，就业面宽。可往数据分析、工程管理、供应链等方向发展。大类招生入校后可分流。',
+    gov: 5, exam: 4, grad: 7, job: 7,
+    highlight: '万金油专业，方向灵活，但不够专精'
+  },
+];
+
+// ===== RENDER CARDS =====
+function renderCards(filter = 'all') {
+  const grid = document.getElementById('cardGrid');
+  let data = schoolData;
+
+  if (filter === 'charge' || filter === 'match' || filter === 'safe') {
+    data = schoolData.filter(d => d.tier === filter);
+  }
+
+  grid.innerHTML = data.map((d, i) => `
+    <div class="card fade-in" style="animation-delay: ${i * 0.05}s;" data-tier="${d.tier}">
+      <div class="card-header">
+        <span class="card-tier ${d.tier}">${d.tierLabel} · ${d.type}</span>
+        <div class="card-school">${d.school}</div>
+        <div class="card-major">${d.major}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-stats">
+          <div class="card-stat">
+            <div class="card-stat-label">2026 预估录取</div>
+            <div class="card-stat-value big">${d.scoreEst} 分</div>
+          </div>
+          <div class="card-stat">
+            <div class="card-stat-label">你的分数差距</div>
+            <div class="card-stat-value" style="color: ${d.scoreEst <= 518 ? 'var(--jade)' : 'var(--vermillion)'};">
+              ${d.scoreEst <= 518 ? '高出 ' + (518 - d.scoreEst) + ' 分 ✅' : '差 ' + (d.scoreEst - 518) + ' 分'}
+            </div>
+          </div>
+          <div class="card-stat">
+            <div class="card-stat-label">学费（元/年）</div>
+            <div class="card-stat-value" style="font-size: 0.95rem;">¥${d.tuition}</div>
+          </div>
+          <div class="card-stat">
+            <div class="card-stat-label">学校所在地</div>
+            <div class="card-stat-value" style="font-size: 0.95rem;">📍 ${d.location}</div>
+          </div>
+        </div>
+        <div class="card-advantages">
+          ${d.gov >= 4 ? '<span class="adv-tag gov">🏛 考公优势</span>' : ''}
+          ${d.exam >= 4 ? '<span class="adv-tag exam">📋 考编优势</span>' : ''}
+          ${d.grad >= 4 ? '<span class="adv-tag grad">🎓 考研友好</span>' : ''}
+          ${d.job >= 4 ? '<span class="adv-tag job">💼 就业强劲</span>' : ''}
+        </div>
+        <p style="font-size: 0.84rem; color: var(--stone); line-height: 1.6;">${d.reason}</p>
+        <div class="card-detail" id="detail-${i}">
+          <p>${d.detail}</p>
+          <p style="margin-top: 8px;"><strong>✅ 优势：</strong>${d.pros.join(' · ')}</p>
+          <p><strong>⚠️ 注意：</strong>${d.cons.join(' · ')}</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="card-tuition">¥${d.tuition} <span>/年 · ${d.tuitionNote}</span></div>
+        <button class="card-expand" onclick="toggleDetail(${i})" id="btn-${i}">展开详情 ▾</button>
+      </div>
+    </div>
+  `).join('');
+
+  // Re-bind filter button state
+  document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.dataset.tier === filter) btn.classList.add('active');
+  });
+}
+
+function toggleDetail(i) {
+  const detail = document.getElementById('detail-' + i);
+  const btn = document.getElementById('btn-' + i);
+  if (detail && btn) {
+    detail.classList.toggle('open');
+    btn.textContent = detail.classList.contains('open') ? '收起详情 ▴' : '展开详情 ▾';
+  }
+}
+
+// ===== RENDER MAJOR CARDS =====
+function renderMajors() {
+  const grid = document.getElementById('majorGrid');
+  grid.innerHTML = majorData.map((m, i) => `
+    <div class="major-card fade-in" style="animation-delay: ${i * 0.08}s;">
+      <div class="major-icon">${m.icon}</div>
+      <div class="major-name">${m.name}</div>
+      <div class="major-desc">${m.desc}</div>
+      <div class="major-dimensions">
+        <div class="dim-row">
+          <div class="dim-label">考公</div>
+          <div class="dim-bar-wrap"><div class="dim-bar gov" style="width: ${m.gov * 10}%;"></div></div>
+          <div class="dim-score">${m.gov}/10</div>
+        </div>
+        <div class="dim-row">
+          <div class="dim-label">考编</div>
+          <div class="dim-bar-wrap"><div class="dim-bar exam" style="width: ${m.exam * 10}%;"></div></div>
+          <div class="dim-score">${m.exam}/10</div>
+        </div>
+        <div class="dim-row">
+          <div class="dim-label">考研</div>
+          <div class="dim-bar-wrap"><div class="dim-bar grad" style="width: ${m.grad * 10}%;"></div></div>
+          <div class="dim-score">${m.grad}/10</div>
+        </div>
+        <div class="dim-row">
+          <div class="dim-label">就业</div>
+          <div class="dim-bar-wrap"><div class="dim-bar job" style="width: ${m.job * 10}%;"></div></div>
+          <div class="dim-score">${m.job}/10</div>
+        </div>
+      </div>
+      <p style="margin-top: 12px; font-size: 0.78rem; color: var(--jade); font-weight: 600;">✨ ${m.highlight}</p>
+    </div>
+  `).join('');
+}
+
+// ===== FILTER HANDLERS =====
+document.getElementById('filterBar').addEventListener('click', (e) => {
+  if (e.target.classList.contains('filter-btn') && e.target.dataset.tier) {
+    renderCards(e.target.dataset.tier);
+  }
+});
+
+// ===== INIT =====
+renderCards();
+renderMajors();
+
+// ===== Compass Animation =====
+window.addEventListener('load', () => {
+  const marker = document.getElementById('compassMarker');
+  if (marker) {
+    marker.style.transition = 'left 1.2s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    setTimeout(() => { marker.style.left = '52%'; }, 300);
+  }
+});
+</script>
+
+</body>
+</html>
